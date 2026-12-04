@@ -28,7 +28,7 @@ Setiap baris Silver dapat ditelusuri ke berkas asalnya lewat dua kolom: `_berkas
 di dalam `data/raw/`) dan `_sha256_raw` (64 karakter heksadesimal dari fungsi `sha256_raw()` di
 `src/common/manifest.py`, cocok dengan `MANIFEST.csv`). Keduanya menjadi bagian dari kunci unik Silver.
 
-Sumber Silver untuk dua seri BPS adalah CSV pratampil, sedangkan JSON BPS dipakai untuk uji silang (K-017).
+Sumber Silver untuk dua seri BPS adalah CSV pratampil, sedangkan JSON BPS dipakai untuk uji silang (K-017). JSON var1458 identik dengan CSV pada 427 dari 427 sel.
 Pembaca JSON tabel rinci semula gagal uji silang (6.150 baris, header ikut terbaca), lalu diperbaiki
 (K-022) dan kini identik dengan CSV pada 5.967 dari 5.967 sel. Belum dilakukan tarik ulang API setelah
 snapshot 17 sampai 20 Oktober 2026, sehingga seluruh angka mengacu pada snapshot itu.
@@ -53,6 +53,10 @@ analitik.
 | Duplikat dan revisi antar dua tabel | 34 dari 427 sel total berbeda (2017); 593 baris Silver tidak terpilih di Gold | Angka sama dianggap konfirmasi, angka beda disimpan beserta sumbernya; Gold memuat tepat satu nilai per sel dengan `var1458` untuk 2014 sampai 2025 | Membuang salah satu baris atau merata-ratakan keduanya | K-003, K-008, K-023, K-024, K-029 |
 | Format dan satuan | 427 + 5.322 + 13 baris diberi satuan baku persen; 5.322 baris rincian dienkode | Satuan baku `persen`, kode SDG 4.6.1, periode tahunan; rincian dari daerah x jenis kelamin jadi 9 nilai | Satuan kosong atau disalin tanpa bukti; menyimpan label asli BPS | K-009, K-010, K-011, K-014, K-015 |
 
+Pada penetapan seri kanonik, penanganan sel kosong, dan anomali, var1458 ditetapkan sebagai sumber kanonik angka total 2014 sampai 2025 sedangkan tabel rinci dipakai untuk rincian daerah dan jenis kelamin serta total 2009 sampai 2013 dengan pencatatan selisih tanpa menghapus baris (K-003), disertai aturan deduplikasi dua snapshot tanpa membuang atau merata-ratakan pasangan yang berbeda (K-008). Sel kosong pada grid 38 provinsi dipilah menjadi empat jenis (belum ada wilayah, belum terbit, tidak berlaku, dan missing sejati) tanpa imputasi (K-004), baris tanpa nilai seperti 645 sel tabel rinci bertanda tanda hubung di HTML dan 53 tahun WDI tanpa pengamatan tidak masuk ke Silver (K-016), serta 463 baris diberi label kategori_anomali (441 outlier_asli, 13 patahan_metode, 7 patahan_wilayah, dan 2 revisi_snapshot) tanpa mengubah nilai asli maupun melakukan perbaikan atau imputasi lonjakan (K-006, K-007, K-019).
+
+Pada standarisasi metadata, periode, rincian, dan validasi dasar, satuan baku ditetapkan menjadi persen (huruf kecil) dengan kode SDG 4.6.1 dan jenis_periode tahunan tanpa agregasi periode di Silver (K-009 sampai K-014, K-021), menolak penggunaan %, Persen, nilai kosong/tidak_ada, kode 4.6.2, atau pemaksaan agregasi periode lain. Kolom rincian pada tabel rinci dienkode dari kombinasi daerah dan jenis kelamin menjadi sembilan nilai (serta kolom tambahan daerah dan jenis_kelamin), sedangkan var1458 dan WDI menggunakan total (K-015), dan seluruhnya dikawal validasi dasar Pandera pada lapisan Silver (K-020) dengan menolak penundaan validasi maupun penyamaan paksa selisih.
+
 ## Integrasi dan rekonsiliasi
 
 Rekonsiliasi membandingkan seri BPS dengan seri WDI memakai selisih seri A dikurangi seri B (persen, dua
@@ -69,6 +73,8 @@ Tabel rekonsiliasi Gold memuat 617 baris yang diberi kategori selisih: metode be
 berbeda (185), definisi berbeda (5), dan belum terjelaskan (34). Yang belum terjelaskan adalah 34 sel
 tahun 2017 pada p1. Selisih ini terjadi antar dua tabel dari satu tanggal unduh BPS (2026-10-17), jadi
 ini bukan revisi antar-tanggal unduh; penyebab pastinya belum dikonfirmasi ke dokumentasi BPS.
+
+Rekonsiliasi Kasus 06 pada lapisan Gold membandingkan seri BPS (tabel:sdg4_amh_rinci dari bps/2026-10-17/sdg4_amh_rinci.csv dan var1458 dari bps/2026-10-17/sdg4_amh.csv) dengan seri WDI (SE.ADT.LITR.ZS dari wdi/2026-10-20/data/kelompok-03-hal-01.json) menggunakan selisih seri A dikurangi seri B dalam persen (dua desimal) tanpa menghapus atau memaksakan kesamaan nilai. Pada pasangan p1_rinci_vs_var1458 (rincian total, seluruh wilayah, 12 tahun beririsan 2014 sampai 2025), terdapat 427 pasangan cocok dan 34 pasangan berbeda dengan selisih mutlak maksimum 1,91 serta median 0,2 (tahun berselisih tercatat 2017), yang mencerminkan perbedaan antar-tabel dalam satu tanggal unduhan BPS (2026-10-17) dan selaras dengan istilah revisi_snapshot pada log (K-006 dan K-008) alih-alih revisi antar-tanggal unduh. Pada pasangan p2_var1458_vs_wdi (wilayah Indonesia kode 9999, rincian total, 5 tahun beririsan 2014, 2015, 2016, 2018, dan 2020), seluruh 5 pasangan cocok tanpa selisih (maksimum dan median 0,0), sedangkan pada pasangan tambahan p3_rinci_vs_wdi (wilayah Indonesia kode 9999, rincian total, 8 tahun beririsan 2009 sampai 2011, 2014 sampai 2016, 2018, dan 2020) tercatat 8 pasangan cocok dan 1 perbedaan sebesar 0,59 pada tahun 2010, sementara bukti lanjutan seperti manifest_asal.json, metadata WDI, dan analisis revisi arsip WDI disiapkan untuk tahap lanjutan.
 
 ## Validasi dan reproduksibilitas
 
