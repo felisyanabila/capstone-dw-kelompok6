@@ -1,8 +1,8 @@
-# AI_LOG — Aksara Data (Kelompok 6)
+﻿# AI_LOG â€” Aksara Data (Kelompok 6)
 
 Satu baris per pemakaian AI yang bermakna (ChatGPT, Claude, Copilot, Bravais, dan sejenisnya).
 Ringkas dan jujur; transkrip penuh tidak diminta. Yang dinilai bukan "pakai AI atau tidak",
-melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah dari keluarannya.
+melainkan "mengerti atau tidak" â€” isi kolom terakhir dengan apa yang Anda ubah dari keluarannya.
 
 | Tanggal | Siapa (NIM) | Alat | Untuk apa | Apa yang diubah dari keluarannya |
 |---|---|---|---|---|
@@ -25,3 +25,4 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 | 2026-11-17 | 124450121 | Claude | memeriksa katalog tiga seri terhadap metadata mentah, menulis katalog.py dan periksa_katalog.py (K-009 s.d. K-014) | menjalankan skrip dan mencocokkan satuan dan kode SDG dengan berkas mentah, menempel dan menomori ulang baris log secara manual setelah melihat K-008 di main |
 | 2026-11-18 | 124450121 | Claude | menyusun Silver (src/silver/bangun.py) dari hasil ekstraksi dan mencatat K-015 s.d. K-019 | menjalankan pipeline dan pemeriksa skema, mencocokkan 5.762 baris dengan keluaran pipeline, menulis metrics.json dengan perintah hasil.py |
 | 2026-11-20 | 124450121 | Claude | memverifikasi klaim PR rekan terhadap data mentah dan merancang perbaikan pembaca JSON tabel rinci | menjalankan verifikasi_klaim_pr.py di laptop sendiri, mencocokkan hasilnya, dan menempel komentar review di PR rekan |
+| 2026-12-06 | 124450110 | Gemini | memeriksa pembagian kerja reports/tim.md, menyusun laporan individu reports/individu/124450110.md, dan melengkapi AI_LOG.md (#45) | mencocokkan seluruh angka rekonsiliasi (617 baris, 34 sel selisih, 3 pasangan, 5 periode beririsan), perintah verifikasi, serta rujukan id log (K-003, K-008, K-020, K-024, K-029, K-035) langsung terhadap src/gold/rekonsiliasi.py dan berkas di main |
